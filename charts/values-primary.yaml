@@ -1,0 +1,20 @@
+configuration:
+  backupStorageLocation:
+    - bucket: velero-primary-bucket
+      provider: aws
+      config:
+        region: us-east-1
+  volumeSnapshotLocation:
+    - provider: aws
+      config:
+        region: us-east-1
+serviceAccount:
+  server:
+    name: velero
+    create: false
+initContainers:
+  - name: velero-plugin-for-aws
+    image: velero/velero-plugin-for-aws:v1.9.0
+    volumeMounts:
+      - mountPath: /target
+        name: plugins
